@@ -1,0 +1,6 @@
+allowBuilds:
+  better-sqlite3: false
+  core-js: false
+  esbuild: false
+  protobufjs: false
+  sharp: false
