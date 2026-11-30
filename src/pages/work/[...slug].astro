@@ -17,6 +17,7 @@ const { Content } = await render(post);
 <Layout title={`${post.data.title} | wwwaffles`}>
     <article>
         <h1>{post.data.title}</h1>
+        <img src={post.data.image} alt={post.data.title} class="my-4" />
         <p><small>{post.data.pubDate.toLocaleDateString()}</small></p>
         <Content />
     </article>

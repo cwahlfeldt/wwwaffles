@@ -81,6 +81,17 @@ export default defineConfig({
             required: true,
           },
           {
+            type: "image",
+            name: "image",
+            label: "Image",
+          },
+          {
+            type: "string",
+            name: "tags",
+            label: "Tags",
+            list: true,
+          },
+          {
             type: "rich-text",
             name: "body",
             label: "Body",
