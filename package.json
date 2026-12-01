@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "tinacms dev -c \"astro dev\"",
+    "dev:client": "astro dev",
     "build:local": "tinacms build --content=local && astro build",
     "build": "tinacms build && astro build",
     "preview": "astro preview",

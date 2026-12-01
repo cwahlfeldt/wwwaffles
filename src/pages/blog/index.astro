@@ -10,13 +10,11 @@ const posts = (await getCollection("blog")).sort(
 <Layout title="Blog | wwwaffles">
     <h1>Blog</h1>
     <ul>
-        {
-            posts.map((post: any) => (
-                <li>
-                    <a href={`/blog/${post.id}`}>{post.data.title}</a>
-                    <small> — {post.data.pubDate.toLocaleDateString()}</small>
-                </li>
-            ))
-        }
+        {posts.map((post: any) => (
+            <li>
+                <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                <small> — {post.data.pubDate.toLocaleDateString()}</small>
+            </li>
+        ))}
     </ul>
 </Layout>
