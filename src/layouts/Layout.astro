@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Nav from "../components/Nav.astro";
 
 interface Props {
     title?: string;
@@ -20,34 +21,8 @@ const isActive = (href: string) =>
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
     </head>
-    <body class="mx-auto max-w-2xl px-4 py-8 font-sans leading-relaxed text-gray-900">
-        <header class="mb-8 flex gap-4 border-b border-gray-200 pb-4">
-            <nav class="flex gap-4 justify-between w-full">
-                <a
-                    href="/"
-                    class="hover:underline font-bold"
-                    aria-current={isActive("/") ? "page" : undefined}
-                >
-                    wwwaffles
-                </a>
-                <div class="flex gap-4">
-                    <a
-                        href="/blog"
-                        class="hover:underline aria-[current=page]:font-bold"
-                        aria-current={isActive("/blog") ? "page" : undefined}
-                    >
-                        Blog
-                    </a>
-                    <a
-                        href="/work"
-                        class="hover:underline aria-[current=page]:font-bold"
-                        aria-current={isActive("/work") ? "page" : undefined}
-                    >
-                        Work
-                    </a>
-                </div>
-            </nav>
-        </header>
+    <body class="mx-auto max-w-6xl px-4 py-8 font-sans leading-relaxed text-gray-900">
+        <Nav />
         <main class="space-y-4">
             <slot />
         </main>
