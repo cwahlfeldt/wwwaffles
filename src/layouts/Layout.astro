@@ -6,7 +6,7 @@ interface Props {
     title?: string;
 }
 
-const { title = "wwwaffles" } = Astro.props;
+const { title = "Hack/Slash" } = Astro.props;
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
     href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
@@ -21,7 +21,7 @@ const isActive = (href: string) =>
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
     </head>
-    <body class="mx-auto max-w-6xl px-4 py-8 font-sans leading-relaxed text-gray-900">
+    <body class="mx-auto px-4 py-8 max-w-6xl font-sans text-gray-900 leading-relaxed">
         <Nav />
         <main class="space-y-4">
             <slot />

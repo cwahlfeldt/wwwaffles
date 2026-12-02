@@ -1,38 +1,38 @@
 ---
 interface Props {
-    title?: string;
+  title?: string;
 }
 
-const { title = "wwwaffles" } = Astro.props;
+const { title = "HacknSlash" } = Astro.props;
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
-    href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+  href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
 ---
 
-<header class="mb-8 flex gap-4 border-b border-gray-200 pb-4">
-    <nav class="flex gap-4 justify-between w-full">
-        <a
-            href="/"
-            class="hover:underline font-bold"
-            aria-current={isActive("/") ? "page" : undefined}
-        >
-            wwwaffles
-        </a>
-        <div class="flex gap-4">
-            <a
-                href="/blog"
-                class="hover:underline aria-[current=page]:font-bold"
-                aria-current={isActive("/blog") ? "page" : undefined}
-            >
-                Blog
-            </a>
-            <a
-                href="/work"
-                class="hover:underline aria-[current=page]:font-bold"
-                aria-current={isActive("/work") ? "page" : undefined}
-            >
-                Work
-            </a>
-        </div>
-    </nav>
+<header class="flex gap-4 mb-8 pb-4">
+  <nav class="items-center gap-4 grid grid-cols-[1fr_auto_1fr] w-full">
+    <a
+      href="/"
+      class="col-start-2 p-8 border font-pirata text-6xl"
+      aria-current={isActive("/") ? "page" : undefined}
+    >
+      {title}
+    </a>
+    <div class="flex justify-end items-center h-full">
+      <a
+        href="/blog"
+        class="flex items-center -mr-px px-12 border h-full aria-[current=page]:font-bold text-2xl hover:underline"
+        aria-current={isActive("/blog") ? "page" : undefined}
+      >
+        Blog
+      </a>
+      <a
+        href="/work"
+        class="flex items-center px-12 border h-full aria-[current=page]:font-bold text-2xl hover:underline"
+        aria-current={isActive("/work") ? "page" : undefined}
+      >
+        Work
+      </a>
+    </div>
+  </nav>
 </header>
