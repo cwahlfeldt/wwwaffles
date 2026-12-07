@@ -9,26 +9,60 @@ const isActive = (href: string) =>
   href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
 ---
 
-<header class="flex gap-4 mb-8 pb-4">
-  <nav class="items-center gap-4 grid grid-cols-[1fr_auto_1fr] w-full">
+<svg
+  id="bg-title"
+  transition:persist
+  aria-hidden="true"
+  viewBox="0 0 1000 300"
+  preserveAspectRatio="xMidYMid meet"
+  class="-z-10 fixed inset-0 w-screen h-screen text-gray-100 pointer-events-none select-none"
+>
+  <text
+    x="0"
+    y="0"
+    font-size="300"
+    fill="currentColor"
+    class="font-pirata">{title}</text
+  >
+</svg>
+
+<script>
+  // Fit the viewBox to the text's real size so it scales uniformly (no stretching).
+  const svg = document.getElementById("bg-title") as unknown as SVGSVGElement;
+  const text = svg.querySelector("text")!;
+  const fit = () => {
+    const b = text.getBBox();
+    svg.setAttribute("viewBox", `${b.x} ${b.y} ${b.width} ${b.height}`);
+  };
+  fit();
+  document.fonts.ready.then(fit);
+</script>
+
+<header class="mb-8 pb-4">
+  <nav class="flex justify-between gap-4 w-full">
     <a
       href="/"
-      class="col-start-2 p-8 border font-pirata text-6xl"
+      class="aria-[current=page]:font-bold hover:underline"
       aria-current={isActive("/") ? "page" : undefined}
     >
-      {title}
+      <span class="sr-only">Home</span>
+      <pre
+        aria-hidden="true"
+        class="font-mono text-xs leading-none select-none">▖▖    ▌       ▄▖▜     ▌
+▙▌▀▌▛▘▙▘  ▛▌  ▚ ▐ ▀▌▛▘▛▌
+▌▌█▌▙▖▛▖  ▌▌  ▄▌▐▖█▌▄▌▌▌</pre>
     </a>
-    <div class="flex justify-end items-center h-full">
+    <div class="flex gap-4">
       <a
         href="/blog"
-        class="flex items-center -mr-px px-12 border h-full aria-[current=page]:font-bold text-2xl hover:underline"
+        class="aria-[current=page]:font-bold hover:underline"
         aria-current={isActive("/blog") ? "page" : undefined}
       >
         Blog
       </a>
       <a
         href="/work"
-        class="flex items-center px-12 border h-full aria-[current=page]:font-bold text-2xl hover:underline"
+        class="aria-[current=page]:font-bold hover:underline"
         aria-current={isActive("/work") ? "page" : undefined}
       >
         Work

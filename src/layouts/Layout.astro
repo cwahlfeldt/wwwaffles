@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
+import { ClientRouter } from "astro:transitions";
 
 interface Props {
     title?: string;
@@ -20,6 +21,7 @@ const isActive = (href: string) =>
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
+        <ClientRouter />
     </head>
     <body class="mx-auto px-4 py-8 max-w-6xl font-sans text-gray-900 leading-relaxed">
         <Nav />

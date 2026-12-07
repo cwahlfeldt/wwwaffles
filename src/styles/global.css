@@ -34,3 +34,10 @@
 body {
     font-family: var(--font-noto);
 }
+
+/* No page transition animation: swap instantly. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
