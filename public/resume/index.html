@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chris Wahlfeldt - Resume</title>
+  <link rel="stylesheet" href="/resume/normalize.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Reddit+Sans:ital,wght@0,200..900;1,200..900&family=Sora:wght@100..800&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* Colors are light-dark(light, dark). The system setting picks one unless
+         the toggle has set data-theme on <html>. */
+    :root {
+      color-scheme: light dark;
+      --primary: light-dark(#224193, #8aa4f0);
+      --textColor: light-dark(#0d1a3a, #d9e0ee);
+      --bg: light-dark(#fff, #0e1525);
+      --muted: light-dark(#444, #a0aac0);
+      --chip: light-dark(#e8eaee, #1d2740);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: "Sora", sans-serif;
+      background-color: var(--bg);
+      color: var(--textColor);
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      font-size: 0.9rem;
+      print-color-adjust: exact;
+    }
+
+    .reddit-sans {
+      font-family: "Reddit Sans", sans-serif;
+      font-optical-sizing: auto;
+      font-style: normal;
+    }
+
+    .sora {
+      font-family: "Sora", sans-serif;
+      font-optical-sizing: auto;
+      font-style: normal;
+    }
+
+    .resume {
+      max-width: 770px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    header {
+      margin-bottom: 1rem;
+      font-family: "Reddit Sans", sans-serif;
+      font-size: 1.5rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin: 0;
+      color: var(--primary);
+      font-family: "Reddit Sans", sans-serif;
+      font-weight: 800;
+    }
+
+    .headline {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact a {
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 0.4rem;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      padding-bottom: 0.25rem;
+      border-bottom: 2px solid var(--primary);
+      margin-top: 1.25rem;
+      margin-bottom: 1.25rem;
+      font-family: "Reddit Sans", sans-serif;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1rem;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    .job {
+      margin-bottom: 1rem;
+    }
+
+    .job-header {
+      display: flex;
+      font-family: "Reddit Sans", sans-serif;
+      margin-bottom: 0.4rem;
+      line-height: 1;
+      align-items: center;
+      gap: 1rem;
+      font-weight: bold;
+    }
+
+    .job-title {
+      color: var(--primary);
+      font-family: "Reddit Sans", sans-serif;
+    }
+
+    .job-title+span {
+      font-family: "Sora", sans-serif;
+      font-size: 0.75rem;
+    }
+
+    .skills-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .skills-group {
+      display: grid;
+      grid-template-columns: 8.5rem 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .skills-label {
+      font-family: "Reddit Sans", sans-serif;
+      font-weight: 700;
+      color: var(--primary);
+      padding-top: 2px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .skills-list span {
+      background-color: var(--chip);
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      print-color-adjust: exact;
+    }
+
+    .education {
+      font-size: 0.9rem;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background-color: var(--chip);
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    @media print {
+
+      /* Printing and saving as PDF always use the light colors, without the toggle. */
+      :root,
+      :root[data-theme] {
+        color-scheme: light;
+      }
+
+      .theme-toggle {
+        display: none;
+      }
+    }
+  </style>
+  <script>
+    // Apply a saved choice before the page paints, so it doesn't flash the other theme.
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch { }
+  </script>
+</head>
+
+<body>
+  <button class="theme-toggle" type="button" aria-label="Dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+    </svg>
+  </button>
+
+  <main class="resume">
+    <header>
+      <h1>Chris Wahlfeldt</h1>
+      <div class="headline">Full-Stack Developer</div>
+      <div class="contact">
+        Champaign, IL •
+        <a href="tel:12179798028">(217) 979-8028</a> •
+        <a href="mailto:chriswahlfeldt@gmail.com">chriswahlfeldt@gmail.com</a> •
+        <a href="https://github.com/cwahlfeldt">github.com/cwahlfeldt</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        Full-stack developer with 12+ years of experience building and maintaining web applications and digital
+        platforms in agency environments. Strong background in PHP, JavaScript, and modern web technologies, with
+        experience spanning custom content platforms, high-traffic publishing sites, multisite networks, and
+        client-facing applications. Skilled in building maintainable solutions, improving performance, and integrating
+        APIs, with hands-on experience across WordPress, React, and TypeScript. Comfortable owning projects end to end,
+        from planning and development through CI/CD and deployment.
+      </p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skills-groups">
+        <div class="skills-group">
+          <div class="skills-label">WordPress</div>
+          <div class="skills-list">
+            <span>WordPress</span><span>ACF</span><span>WP REST
+              API</span><span>PHPCS</span><span>WP-CLI</span><span>Multisite</span><span>Drupal</span><span>Twig</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <div class="skills-label">Front end</div>
+          <div class="skills-list">
+            <span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Svelte</span><span>Astro</span><span>Gatsby.js</span><span>Tailwind</span><span>HTML</span><span>CSS</span><span>Sass</span><span>Less</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <div class="skills-label">Mobile &amp; desktop</div>
+          <div class="skills-list">
+            <span>React Native</span><span>Expo</span><span>Capacitor</span><span>Electron</span><span>Tauri</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <div class="skills-label">Back end</div>
+          <div class="skills-list">
+            <span>PHP</span><span>Node.js</span><span>SQL</span><span>GraphQL</span><span>C#</span><span>.NET</span><span>Cloudflare
+              Workers</span><span>Cloudflare Pages
+              Functions</span><span>OAuth</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <div class="skills-label">DevOps</div>
+          <div class="skills-list">
+            <span>Git</span><span>GitHub Actions</span><span>CI/CD</span><span>Core Web
+              Vitals</span><span>Caching</span><span>Pantheon</span><span>Docker</span><span>Linux</span><span>AI coding
+              agents</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <div class="skills-label">Games &amp; 3D</div>
+          <div class="skills-list">
+            <span>Godot</span><span>Unity</span><span>Blender</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Web Developer – Surface 51</span>
+          <span>February 2025 – Present</span>
+        </div>
+        <ul>
+          <li>
+            Building WordPress content platforms for clients across research,
+            agriculture, and e-commerce, including inventory filtering and
+            location-routed quote forms for a farm equipment dealer.
+          </li>
+          <li>
+            Leading front-end architecture decisions and establishing modern
+            development workflows across projects.
+          </li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Frontend Developer – Southleft</span>
+          <span>May 2023 – Aug 2024</span>
+        </div>
+        <ul>
+          <li>
+            Shipped features and performance improvements for Outside Magazine
+            and affiliated publications, serving millions of monthly readers.
+          </li>
+          <li>
+            Developed a Gatsby.js marketing platform for AI translation
+            company Smartling, integrating Contentful CMS to support
+            multi-locale content across dozens of pages.
+          </li>
+          <li>
+            Built a web analytics dashboard using Next.js and Amplitude,
+            giving stakeholders real-time visibility into product metrics.
+          </li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Software Engineer – Pixo</span>
+          <span>May 2020 – Apr 2023</span>
+        </div>
+        <ul>
+          <li>
+            Maintained a fleet of about 11 Pantheon-hosted WordPress and Drupal
+            sites, scripting upstream and security updates across all
+            of them with Terminus and shell scripts.
+          </li>
+          <li>
+            Developed a WordPress multisite for the University of Illinois
+            College of Fine and Applied Arts, unifying multiple department
+            sites under a shared theme architecture.
+          </li>
+          <li>
+            Led a team building a real-time data visualization app for John
+            Deere research, processing live MQTT sensor streams in React
+            Native + Expo.
+          </li>
+          <li>
+            Built a livestock inventory management system with C#, React, and
+            Material Design, replacing a manual spreadsheet workflow for end
+            users.
+          </li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Developer – McKenzie Wagner</span>
+          <span>Apr 2016 – May 2020</span>
+        </div>
+        <ul>
+          <li>
+            Led development of a large-scale WordPress platform for Cobalt
+            Digital, with a custom product finder and quote request workflow for broadcast equipment.
+          </li>
+          <li>
+            Built a Gatsby.js site with headless WordPress for a major
+            equipment rental service, improving site speed and editorial
+            flexibility over the previous monolithic setup.
+          </li>
+          <li>
+            Developed an e-commerce WordPress site for Bell Racing with custom
+            product catalog and checkout integration.
+          </li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Web Developer – Vertex Solutions</span>
+          <span>Oct 2014 – Mar 2016</span>
+        </div>
+        <ul>
+          <li>
+            Built a WordPress platform for Illinois Law Enforcement Alarm
+            System with custom event management and member-facing tools.
+          </li>
+          <li>
+            Maintained and delivered client sites across WordPress, Drupal,
+            and custom PHP stacks.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector(".theme-toggle");
+    const systemDark = matchMedia("(prefers-color-scheme: dark)");
+    const systemTheme = () => (systemDark.matches ? "dark" : "light");
+    const isDark = () => (root.dataset.theme ?? systemTheme()) === "dark";
+    const sync = () => toggle.setAttribute("aria-pressed", String(isDark()));
+
+    toggle.addEventListener("click", () => {
+      const next = isDark() ? "light" : "dark";
+      // Choosing what the system already shows clears the saved choice,
+      // so the page goes back to following the system setting.
+      try {
+        if (next === systemTheme()) {
+          delete root.dataset.theme;
+          localStorage.removeItem("theme");
+        } else {
+          root.dataset.theme = next;
+          localStorage.setItem("theme", next);
+        }
+      } catch { }
+      sync();
+    });
+
+    systemDark.addEventListener("change", sync);
+    sync();
+  </script>
+</body>
+
+</html>

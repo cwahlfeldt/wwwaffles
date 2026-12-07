@@ -3,70 +3,49 @@ interface Props {
   title?: string;
 }
 
-const { title = "HacknSlash" } = Astro.props;
+const { title = "Chris Wahlfeldt" } = Astro.props;
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
   href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
 ---
 
-<svg
-  id="bg-title"
-  transition:persist
-  aria-hidden="true"
-  viewBox="0 0 1000 300"
-  preserveAspectRatio="xMidYMid meet"
-  class="-z-10 fixed inset-0 w-screen h-screen text-gray-100 pointer-events-none select-none"
->
-  <text
-    x="0"
-    y="0"
-    font-size="300"
-    fill="currentColor"
-    class="font-pirata">{title}</text
-  >
-</svg>
-
-<script>
-  // Fit the viewBox to the text's real size so it scales uniformly (no stretching).
-  const svg = document.getElementById("bg-title") as unknown as SVGSVGElement;
-  const text = svg.querySelector("text")!;
-  const fit = () => {
-    const b = text.getBBox();
-    svg.setAttribute("viewBox", `${b.x} ${b.y} ${b.width} ${b.height}`);
-  };
-  fit();
-  document.fonts.ready.then(fit);
-</script>
-
-<header class="mb-8 pb-4">
-  <nav class="flex justify-between gap-4 w-full">
+<header class="bg-gray-900 py-4 h-full">
+  <nav class="flex justify-between items-center gap-4 px-12 w-full">
     <a
       href="/"
-      class="aria-[current=page]:font-bold hover:underline"
+      class="font-noto text-white aria-[current=page]:underline hover:underline"
       aria-current={isActive("/") ? "page" : undefined}
     >
-      <span class="sr-only">Home</span>
-      <pre
-        aria-hidden="true"
-        class="font-mono text-xs leading-none select-none">▖▖    ▌       ▄▖▜     ▌
-▙▌▀▌▛▘▙▘  ▛▌  ▚ ▐ ▀▌▛▘▛▌
-▌▌█▌▙▖▛▖  ▌▌  ▄▌▐▖█▌▄▌▌▌</pre>
+      Chris Wahlfeldt
     </a>
     <div class="flex gap-4">
       <a
+        href="/work"
+        class="w-full text-white aria-[current=page]:underline hover:underline"
+        aria-current={isActive("/work") ? "page" : undefined}
+      >
+        Work
+      </a>
+      <a
         href="/blog"
-        class="aria-[current=page]:font-bold hover:underline"
+        class="w-full text-white aria-[current=page]:underline hover:underline"
         aria-current={isActive("/blog") ? "page" : undefined}
       >
         Blog
       </a>
       <a
-        href="/work"
-        class="aria-[current=page]:font-bold hover:underline"
-        aria-current={isActive("/work") ? "page" : undefined}
+        href="/blog"
+        class="w-full text-white aria-[current=page]:underline hover:underline"
+        aria-current={isActive("/blog") ? "page" : undefined}
       >
-        Work
+        Products
       </a>
     </div>
+    <a
+      href="#"
+      class="hover:bg-gray-200 px-4 py-2 border-2 border-gray-200 text-white hover:text-black"
+    >
+      Resumé
+    </a>
   </nav>
 </header>

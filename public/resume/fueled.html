@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chris Wahlfeldt - Resume</title>
+    <link rel="stylesheet" href="/resume/normalize.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Reddit+Sans:ital,wght@0,200..900;1,200..900&family=Sora:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #224193;
+        --textColor: #0d1a3a;
+      }
+
+      body {
+        font-family: "Sora", sans-serif;
+        color: var(--textColor);
+        line-height: 1.5;
+        margin: 0;
+        padding: 0;
+        font-size: 0.85rem;
+        print-color-adjust: exact;
+      }
+
+      .resume {
+        max-width: 770px;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+
+      header {
+        margin-bottom: 1rem;
+        font-family: "Reddit Sans", sans-serif;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+        margin: 0;
+        color: var(--primary);
+        font-family: "Reddit Sans", sans-serif;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      .headline {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin: 0 0 0.25rem;
+      }
+
+      .contact {
+        font-size: 0.9rem;
+        color: #444;
+      }
+
+      .contact a {
+        color: var(--primary);
+        text-decoration: none;
+        margin: 0 0.4rem;
+      }
+
+      h2 {
+        font-size: 1.1rem;
+        color: var(--primary);
+        padding-bottom: 0.25rem;
+        border-bottom: 2px solid var(--primary);
+        margin-top: 1.25rem;
+        margin-bottom: 1rem;
+        font-family: "Reddit Sans", sans-serif;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 1rem;
+      }
+
+      li {
+        margin-bottom: 4px;
+      }
+
+      .job {
+        margin-bottom: 1rem;
+        break-inside: avoid;
+      }
+
+      .job-header {
+        display: flex;
+        font-family: "Reddit Sans", sans-serif;
+        margin-bottom: 0.4rem;
+        line-height: 1;
+        align-items: center;
+        gap: 1rem;
+        font-weight: bold;
+      }
+
+      .job-title {
+        color: var(--primary);
+        font-family: "Reddit Sans", sans-serif;
+      }
+
+      .job-title + span {
+        font-family: "Sora", sans-serif;
+        font-size: 0.75rem;
+      }
+
+      .skills {
+        margin: 0;
+      }
+
+      .skills p {
+        margin: 0 0 0.35rem;
+      }
+
+      .skills strong {
+        color: var(--primary);
+        font-family: "Reddit Sans", sans-serif;
+      }
+
+      .education p {
+        margin: 0;
+      }
+
+      /* Fill in or delete every highlighted TODO before sending */
+      mark.todo {
+        background: #ffe066;
+        padding: 0 2px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="resume">
+      <header>
+        <h1>Chris Wahlfeldt</h1>
+        <p class="headline">Senior Full-Stack Engineer</p>
+        <div class="contact">
+          Champaign, IL (Remote) •
+          <a href="tel:12179798028">(217) 979-8028</a> •
+          <a href="mailto:chriswahlfeldt@gmail.com">chriswahlfeldt@gmail.com</a>
+          •
+          <a href="https://github.com/cwahlfeldt">github.com/cwahlfeldt</a> •
+          <a href="https://cwahlfeldt.github.io/work">cwahlfeldt.github.io/work</a>
+          <mark class="todo">• LinkedIn URL</mark>
+        </div>
+      </header>
+
+      <section>
+        <h2>Summary</h2>
+        <p>
+          Full-stack engineer with 11+ years building content platforms and web
+          applications in agency environments, from enterprise WordPress and
+          headless CMS builds to real-time React apps. Works across the stack in
+          TypeScript, React, PHP, Node.js, and SQL, with deep WordPress
+          expertise in custom themes, plugins, Gutenberg blocks, multisite, and
+          headless architecture. Focused on performance, accessibility, and
+          systems that are as easy for editors and developers to work in as
+          they are fast for end users. Experienced leading small teams, running
+          technical discovery with clients, and translating between designers,
+          strategists, and engineers.
+        </p>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <div class="skills">
+          <p>
+            <strong>Frontend:</strong> TypeScript, JavaScript, React, Next.js,
+            Gatsby, React Native, Redux, HTML, CSS, Sass, Tailwind,
+            Accessibility (WCAG)
+          </p>
+          <p>
+            <strong>Backend &amp; Data:</strong> PHP, Node.js, C#, .NET, REST
+            APIs, GraphQL, PostgreSQL, MySQL, MQTT
+          </p>
+          <p>
+            <strong>CMS:</strong> WordPress (themes, plugins, Gutenberg blocks,
+            multisite, headless, WooCommerce, ACF Pro), Drupal, Contentful, Twig
+          </p>
+          <p>
+            <strong>Performance &amp; Delivery:</strong> Caching and CDN
+            strategy, SEO, Docker, CI/CD (GitHub Actions, Jenkins), AWS, Vercel,
+            Linux, Git
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="job">
+          <div class="job-header">
+            <span class="job-title">Web Developer – Surface 51</span>
+            <span>February 2025 – Present</span>
+          </div>
+          <ul>
+            <li>
+              Built a custom WordPress inventory and marketing platform for
+              Birkey's, a major farm equipment dealer, managing product
+              inventory and driving sales<mark class="todo"
+                >: add a number, e.g. products listed or leads generated</mark
+              >.
+            </li>
+            <li>
+              Built a custom Drupal site for Lakeview College of Nursing to
+              manage enrollment information and course offerings.
+            </li>
+            <li>
+              Delivered WordPress content platforms for research labs including
+              the Molecule Maker Lab, with custom themes, plugins, and Gutenberg
+              blocks that let staff publish projects, publications, and team
+              updates on their own.
+            </li>
+            <li>
+              Lead front-end architecture decisions and established a shared
+              development workflow<mark class="todo">
+                (name it: starter theme, block library, build/deploy pipeline,
+                local environment) now used across N projects</mark
+              >.
+            </li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <span class="job-title">Frontend Developer – Southleft</span>
+            <span>May 2023 – Aug 2024</span>
+          </div>
+          <ul>
+            <li>
+              Shipped features and performance improvements on WordPress for
+              Outside Magazine and affiliated publications, serving millions of
+              monthly readers<mark class="todo"
+                >: add a metric, e.g. LCP or Lighthouse before and after</mark
+              >.
+            </li>
+            <li>
+              Built a full-stack web analytics platform with Next.js, Node.js,
+              and PostgreSQL on Vercel, integrating Amplitude to give
+              stakeholders real-time visibility into product metrics.
+            </li>
+            <li>
+              Developed a Gatsby.js marketing platform for AI translation
+              company Smartling, integrating Contentful to support multi-locale
+              content across dozens of pages.
+            </li>
+            <li>
+              Mentored junior developers and ran code reviews to keep code
+              quality and test coverage high across projects.
+            </li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <span class="job-title">Software Engineer – Pixo</span>
+            <span>May 2020 – Apr 2023</span>
+          </div>
+          <ul>
+            <li>
+              Led the team building a real-time data visualization app for John
+              Deere research, streaming live tractor sensor data over MQTT into
+              charts, gauges, and GeoJSON maps with React and Redux.
+            </li>
+            <li>
+              Built a livestock inventory management system end to end:
+              TypeScript, React, and Material UI front end, C#/.NET API,
+              PostgreSQL, deployed on AWS EC2, replacing a manual spreadsheet
+              workflow.
+            </li>
+            <li>
+              Developed a WordPress multisite for the University of Illinois
+              College of Fine and Applied Arts on a shared design system, giving
+              every department site common components while keeping its own
+              identity.
+            </li>
+            <li>
+              Ran technical discovery sessions with client stakeholders to
+              define scope, and held projects to WCAG accessibility and
+              performance standards.
+            </li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <span class="job-title">Developer – McKenzie Wagner</span>
+            <span>Apr 2016 – May 2020</span>
+          </div>
+          <ul>
+            <li>
+              Led development of a large-scale WordPress platform for Cobalt
+              Digital with custom plugins and caching strategies that cut page
+              load times<mark class="todo"> by X%</mark>.
+            </li>
+            <li>
+              Built a headless WordPress site with Gatsby and GraphQL for a
+              major equipment rental service, improving site speed and editorial
+              flexibility over the previous monolithic setup.
+            </li>
+            <li>
+              Built a React Native app integrated with Twilio SMS to manage
+              restaurant waitlists and notify guests when their table was ready.
+            </li>
+            <li>
+              Developed an e-commerce WordPress site for Bell Racing with a
+              custom product catalog and checkout integration.
+            </li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <span class="job-title">Web Developer – Vertex Solutions</span>
+            <span>Oct 2014 – Mar 2016</span>
+          </div>
+          <ul>
+            <li>
+              Built a WordPress platform for the Illinois Law Enforcement Alarm
+              System with custom event management and member-facing tools.
+            </li>
+            <li>
+              Delivered client sites across WordPress, Drupal, and custom PHP,
+              with custom themes and modules built for performance and SEO.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="education">
+        <h2>Education</h2>
+        <p>
+          <strong>Parkland College</strong>, Associate's Degree in Digital
+          Media, 2014
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

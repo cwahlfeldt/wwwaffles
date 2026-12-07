@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+
+// Every work entry, newest first, as full-width (100vw) rows of 16:9 tiles that match
+// the screenshots, so nothing is cropped. The grid is as tall as its rows need.
+const work = (await getCollection("work")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<section
+  aria-label="Work"
+  class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 ml-[calc(50%-50vw)] w-screen"
+>
+  {work.map((item) => (
+    <a
+      href={`/work/${item.id}`}
+      class="group after:absolute relative after:inset-0 bg-gray-100 after:opacity-0 focus-visible:after:opacity-100 focus-visible:outline-none after:ring-4 after:ring-amber-300 after:ring-inset aspect-video overflow-hidden after:pointer-events-none"
+    >
+      {item.data.image && (
+        <img
+          src={item.data.image}
+          alt=""
+          decoding="async"
+          class="absolute inset-0 size-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+        />
+      )}
+      <span class="right-0 bottom-0 left-0 absolute bg-linear-to-t from-black/80 to-transparent opacity-0 [@media(hover:none)]:opacity-100 group-focus-visible:opacity-100 group-hover:opacity-100 p-3 pt-8 text-white transition-opacity">
+        <span class="block font-medium text-sm leading-tight">
+          {item.data.title}
+        </span>
+        {item.data.description && (
+          <span class="hidden md:block text-white/70 text-xs">
+            {item.data.description}
+          </span>
+        )}
+      </span>
+    </a>
+  ))}
+</section>
