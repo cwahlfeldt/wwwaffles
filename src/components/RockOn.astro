@@ -1,0 +1,68 @@
+---
+/**
+ * <RockOn /> — dependency-free 3D 🤘 hand.
+ * Put this file and rock-on.js side by side, e.g. src/components/.
+ *
+ *   ---
+ *   import RockOn from '../components/RockOn.astro';
+ *   ---
+ *   <RockOn size={40} />
+ */
+interface Props {
+  /** Width and height. A number is treated as px; strings like "2.5rem" work too. */
+  size?: number | string;
+  /** No idle spin; still headbangs on hover. */
+  static?: boolean;
+  /** Don't headbang on hover. */
+  noHover?: boolean;
+  /** Accessible label. Pass "" to mark it decorative (hidden from screen readers). */
+  label?: string;
+  class?: string;
+}
+
+const {
+  size = 24,
+  static: isStatic = false,
+  noHover = false,
+  label = "Rock on hand",
+  class: className,
+} = Astro.props;
+
+// Unitless values (24 or "24") are px; anything else is used as written.
+const dim = Number.isNaN(Number(size)) ? size : `${size}px`;
+const decorative = label === "";
+---
+
+<rock-on
+  class={className}
+  style={`width:${dim};height:${dim};font-size:${dim}`}
+  static={isStatic || undefined}
+  no-hover={noHover || undefined}
+  role={decorative ? "presentation" : "img"}
+  aria-label={decorative ? undefined : label}
+  aria-hidden={decorative ? "true" : undefined}
+>
+  <!-- Shown before JS loads (and with JS off); hidden once the 3D version starts. -->
+  <span class="rock-on-fallback" aria-hidden="true">
+    🤘
+  </span>
+</rock-on>
+
+<script>
+  import "./rock-on.js";
+</script>
+
+<style>
+  rock-on {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1;
+  }
+  .rock-on-fallback {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    font-size: 0.8em;
+  }
+</style>

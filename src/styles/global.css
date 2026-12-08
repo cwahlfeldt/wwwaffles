@@ -1,47 +1,48 @@
 @import "tailwindcss";
 
 @font-face {
-    font-family: "Noto Sans";
-    src: url("/fonts/NotoSans-VariableFont.woff2") format("woff2");
-    font-weight: 100 900;
-    font-stretch: 62.5% 100%;
-    font-style: normal;
-    font-display: swap;
+  font-family: "Noto Sans";
+  src: url("/fonts/NotoSans-VariableFont.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "Pirata One";
-    src: url("/fonts/PirataOne-Regular.ttf.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
+  font-family: "Pirata One";
+  src: url("/fonts/PirataOne-Regular.ttf.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "UnifrakturMaguntia";
-    src: url("/fonts/UnifrakturMaguntia-Regular.ttf.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
+  font-family: "UnifrakturMaguntia";
+  src: url("/fonts/UnifrakturMaguntia-Regular.ttf.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @theme {
-    --font-noto: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
-    --font-pirata: "Pirata One", ui-serif, Georgia, serif;
-    --font-unifraktur: "UnifrakturMaguntia", ui-serif, Georgia, serif;
+  --font-noto: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-pirata: "Pirata One", ui-serif, Georgia, serif;
+  --font-unifraktur: "UnifrakturMaguntia", ui-serif, Georgia, serif;
 }
 
 body {
-    font-family: var(--font-noto);
+  font-family: var(--font-noto);
 }
 
 /* No page transition animation: swap instantly. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 .container {
-    @apply mx-auto px-4 max-w-6xl;
+  @apply mx-auto px-12;
+  max-width: 2000px;
 }

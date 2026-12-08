@@ -1,4 +1,6 @@
 ---
+import RockOn from "./RockOn.astro";
+
 interface Props {
   title?: string;
 }
@@ -9,33 +11,39 @@ const isActive = (href: string) =>
   href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
 ---
 
-<header class="bg-gray-900 py-4 h-full">
-  <nav class="flex justify-between items-center gap-4 px-12 w-full">
+<header
+  class:list={[
+    "py-4",
+    // Home: float over the Intro texture. Elsewhere: solid bar for the white text.
+    path === "/" ? "absolute inset-x-0 top-0 z-10" : "relative bg-gray-900",
+  ]}
+>
+  <nav class="flex justify-between items-center gap-4 w-full container">
     <a
       href="/"
-      class="font-noto text-white aria-[current=page]:underline hover:underline"
+      class="px-6 py-2 border border-gray-200 rounded-full font-noto text-white hover:underline"
       aria-current={isActive("/") ? "page" : undefined}
     >
-      Chris Wahlfeldt
+      <RockOn size={32} />
     </a>
-    <div class="flex gap-4">
+    <div class="flex items-center gap-4 px-6 py-2 border border-gray-200 rounded-full h-12.5">
       <a
         href="/work"
-        class="w-full text-white aria-[current=page]:underline hover:underline"
+        class="w-full text-white hover:underline"
         aria-current={isActive("/work") ? "page" : undefined}
       >
         Work
       </a>
       <a
         href="/blog"
-        class="w-full text-white aria-[current=page]:underline hover:underline"
+        class="w-full text-white hover:underline"
         aria-current={isActive("/blog") ? "page" : undefined}
       >
         Blog
       </a>
       <a
         href="/blog"
-        class="w-full text-white aria-[current=page]:underline hover:underline"
+        class="w-full text-white hover:underline"
         aria-current={isActive("/blog") ? "page" : undefined}
       >
         Products
@@ -43,7 +51,7 @@ const isActive = (href: string) =>
     </div>
     <a
       href="#"
-      class="hover:bg-gray-200 px-4 py-2 border-2 border-gray-200 text-white hover:text-black"
+      class="flex items-center hover:bg-gray-200 px-6 py-2 border border-gray-200 rounded-full h-12.5 text-white hover:text-black"
     >
       Resumé
     </a>
