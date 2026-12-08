@@ -18,6 +18,12 @@ const work = defineCollection({
     pubDate: z.coerce.date(),
     image: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    // The live site.
+    url: z.string().url().optional(),
+    // Position in the homepage list, lowest first; entries without one go last.
+    order: z.number().optional(),
+    // Client work under NDA: the homepage shows a placeholder in place of a screenshot.
+    nda: z.boolean().default(false),
   }),
 });
 

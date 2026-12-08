@@ -17,8 +17,15 @@ const { Content } = await render(post);
 <Layout title={`${post.data.title} | Hack/Slash`}>
     <article>
         <h1>{post.data.title}</h1>
-        <img src={post.data.image} alt={post.data.title} class="my-4" />
+        {post.data.image && <img src={post.data.image} alt={post.data.title} class="my-4" />}
         <p><small>{post.data.pubDate.toLocaleDateString()}</small></p>
         <Content />
+        {post.data.url && (
+            <p class="mt-4">
+                <a href={post.data.url} target="_blank" rel="noopener" class="underline">
+                    {new URL(post.data.url).hostname.replace(/^www\./, "")} ↗
+                </a>
+            </p>
+        )}
     </article>
 </Layout>

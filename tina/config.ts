@@ -92,6 +92,23 @@ export default defineConfig({
             list: true,
           },
           {
+            type: "string",
+            name: "url",
+            label: "Live site URL",
+          },
+          {
+            type: "number",
+            name: "order",
+            label: "Homepage order",
+            description: "Lowest first. Entries without one go last.",
+          },
+          {
+            type: "boolean",
+            name: "nda",
+            label: "Under NDA",
+            description: "Shows an 'under NDA' placeholder in place of a screenshot.",
+          },
+          {
             type: "rich-text",
             name: "body",
             label: "Body",
