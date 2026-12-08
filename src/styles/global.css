@@ -1,5 +1,31 @@
 @import "tailwindcss";
 
+/* dark: follows the system setting unless the toggle has set data-theme on <html>
+   (the same rule as the resume page, which shares the saved "theme" choice). */
+@custom-variant dark {
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+        @slot;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+            @slot;
+        }
+    }
+}
+
+:root {
+    color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
 @font-face {
   font-family: "Noto Sans";
   src: url("/fonts/NotoSans-VariableFont.woff2") format("woff2");

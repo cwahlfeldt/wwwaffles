@@ -5,93 +5,120 @@ import Layout from "../layouts/Layout.astro";
 // Every work entry as one vertical list, in each entry's `order` (lowest first; entries
 // without one go last, by title). Each entry's MDX body is its write-up.
 const work = await Promise.all(
-  (await getCollection("work"))
-    .sort(
-      (a, b) =>
-        (a.data.order ?? Infinity) - (b.data.order ?? Infinity) ||
-        a.data.title.localeCompare(b.data.title),
-    )
-    .map(async (item) => ({ item, Content: (await render(item)).Content })),
+	(await getCollection("work"))
+		.sort(
+			(a, b) =>
+				(a.data.order ?? Infinity) - (b.data.order ?? Infinity) ||
+				a.data.title.localeCompare(b.data.title),
+		)
+		.map(async (item) => ({ item, Content: (await render(item)).Content })),
 );
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 const link =
-  "text-blue-800 underline decoration-blue-800/30 underline-offset-4 hover:decoration-blue-800";
+	"text-blue-800 dark:text-blue-300 underline decoration-blue-800/30 dark:decoration-blue-300/30 underline-offset-4 hover:decoration-blue-800 dark:hover:decoration-blue-300";
 ---
 
 <Layout title="Chris Wahlfeldt - Full-Stack Developer">
-  <div class="mx-auto px-6 py-16 sm:py-24 max-w-6xl">
-    <header class="mb-16">
-      <h1 class="font-bold text-3xl sm:text-4xl tracking-tight">Chris Wahlfeldt</h1>
-      <p class="mt-1 text-gray-600 text-lg">Full-stack developer in Champaign, IL</p>
-      <p class="mt-6 max-w-prose">
-        I've spent 12+ years building websites and web apps in agency work, for clients ranging
-        from universities and research labs to national publishers. Most of it is WordPress and
-        PHP, alongside React, TypeScript and whatever else a project needs. Below are some of the
-        sites I've built or worked on.
-      </p>
-      <p class="flex flex-wrap gap-x-6 gap-y-2 mt-6 font-medium">
-        <a href="/resume/" target="_blank" rel="noopener" class={link}>Resume</a>
-        <a href="https://github.com/cwahlfeldt" target="_blank" rel="noopener" class={link}>GitHub</a>
-        <a href="mailto:chriswahlfeldt@gmail.com" class={link}>Email</a>
-      </p>
-    </header>
+	<div class="mx-auto px-6 py-16 sm:py-24 max-w-6xl">
+		<header class="mb-16">
+			<h1 class="font-bold text-3xl sm:text-4xl tracking-tight">
+				Chris Wahlfeldt
+			</h1>
+			<p class="mt-1 text-gray-600 dark:text-gray-400 text-lg">
+				Full-stack developer in Champaign, IL
+			</p>
+			<p class="mt-6 max-w-prose">
+				I've spent 12+ years building websites and web apps in agency
+				work, for clients ranging from universities and research labs to
+				national publishers. Most of it is WordPress and PHP, alongside
+				React, TypeScript and whatever else a project needs. Below are
+				some of the sites and apps I've built or worked on.
+			</p>
+			<p class="flex flex-wrap gap-x-6 gap-y-2 mt-6 font-medium">
+				<a href="/resume/" target="_blank" rel="noopener" class={link}>
+					Resume
+				</a>
+				<a
+					href="https://github.com/cwahlfeldt"
+					target="_blank"
+					rel="noopener"
+					class={link}
+				>
+					GitHub
+				</a>
+				<a href="mailto:chriswahlfeldt@gmail.com" class={link}>
+					Email
+				</a>
+			</p>
+		</header>
 
-    <section aria-labelledby="work-heading">
-      <h2
-        id="work-heading"
-        class="pb-2 border-gray-900 border-b-2 font-semibold text-gray-500 text-sm uppercase tracking-widest"
-      >
-        Work
-      </h2>
-      <ul class="divide-y divide-gray-200">
-        {work.map(({ item, Content }, i) => (
-          <li class="items-start gap-x-10 gap-y-4 grid md:grid-cols-2 py-10">
-            {item.data.image && (
-              <a
-                href={item.data.url}
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                aria-hidden="true"
-                class="block bg-gray-100 border border-gray-200 rounded-md aspect-video overflow-hidden"
-              >
-                <img
-                  src={item.data.image}
-                  alt=""
-                  loading={i < 3 ? "eager" : "lazy"}
-                  decoding="async"
-                  class="size-full object-cover object-top"
-                />
-              </a>
-            )}
-            {!item.data.image && item.data.nda && (
-              <div class="place-content-center grid bg-gray-100 border border-gray-200 rounded-md aspect-video text-gray-500 text-sm text-center">
-                Client work under NDA
-              </div>
-            )}
-            <div class="md:col-start-2">
-              <h3 class="font-semibold text-xl leading-snug">{item.data.title}</h3>
-              {item.data.description && (
-                <p class="text-gray-500 text-sm">{item.data.description}</p>
-              )}
-              <div class="space-y-3 mt-3">
-                <Content />
-              </div>
-              <p class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mt-3">
-                {item.data.url && (
-                  <a href={item.data.url} target="_blank" rel="noopener" class={link}>
-                    {host(item.data.url)} ↗
-                  </a>
-                )}
-                {item.data.tags.length > 0 && (
-                  <span class="text-gray-500 text-xs">{item.data.tags.join(" · ")}</span>
-                )}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  </div>
+		<section aria-labelledby="work-heading">
+			<h2
+				id="work-heading"
+				class="pb-2 border-gray-200 border-b dark:divide-gray-200 font-semibold text-gray-500 dark:text-gray-400 text-sm uppercase tracking-widest"
+			>
+				Work
+			</h2>
+			<ul class="divide-y divide-gray-200 dark:divide-gray-800">
+				{work.map(({ item, Content }, i) => (
+					<li class="items-start gap-x-10 gap-y-4 grid md:grid-cols-2 py-10">
+						{item.data.image && (
+							<a
+								href={item.data.url}
+								target="_blank"
+								rel="noopener"
+								tabindex="-1"
+								aria-hidden="true"
+								class="block bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-md aspect-video overflow-hidden"
+							>
+								<img
+									src={item.data.image}
+									alt=""
+									loading={i < 3 ? "eager" : "lazy"}
+									decoding="async"
+									class="size-full object-cover object-top"
+								/>
+							</a>
+						)}
+						{!item.data.image && item.data.nda && (
+							<div class="place-content-center grid bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-md aspect-video text-gray-500 dark:text-gray-400 text-sm text-center">
+								Client work under NDA
+							</div>
+						)}
+						<div class="md:col-start-2">
+							<h3 class="font-semibold text-xl leading-snug">
+								{item.data.title}
+							</h3>
+							{item.data.description && (
+								<p class="text-gray-500 dark:text-gray-400 text-sm">
+									{item.data.description}
+								</p>
+							)}
+							<div class="space-y-3 mt-3">
+								<Content />
+							</div>
+							<p class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mt-3">
+								{item.data.url && (
+									<a
+										href={item.data.url}
+										target="_blank"
+										rel="noopener"
+										class={link}
+									>
+										{host(item.data.url)} ↗
+									</a>
+								)}
+								{item.data.tags.length > 0 && (
+									<span class="text-gray-500 dark:text-gray-400 text-xs">
+										{item.data.tags.join(" · ")}
+									</span>
+								)}
+							</p>
+						</div>
+					</li>
+				))}
+			</ul>
+		</section>
+	</div>
 </Layout>
